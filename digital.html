@@ -1,0 +1,977 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Digital Germany — Future & Innovation</title>
+  <meta name="description"
+    content="Explore Germany's digital transformation, from industry 4.0 and AI to the future of smart cities and cyber security.">
+  <!-- Open Graph -->
+  <meta property="og:title" content="Digital Germany — Future & Innovation">
+  <meta property="og:description" content="Explore Germany's digital transformation and the future of innovation.">
+  <meta property="og:type" content="website">
+  <meta property="og:image"
+    content="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=1200&q=80">
+  <link rel="icon" type="image/x-icon" href="https://v1.generate-favicon.com/favicon.ico">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Exo+2:wght@300;400;600;700&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0a0e17;
+      --panel: #111827;
+      --muted: #8b9bb8;
+      --neon-cyan: #00f3ff;
+      --neon-purple: #8a2be2;
+      --neon-pink: #ff00ff;
+      --glass: rgba(255, 255, 255, 0.03);
+      --maxw: 1200px;
+      --ease: cubic-bezier(0.4, 0, 0.2, 1);
+      --transition: all 0.3s var(--ease);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--neon-cyan);
+      outline-offset: 4px;
+      border-radius: 4px;
+    }
+
+    html,
+    body {
+      height: 100%
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Exo 2', system-ui, -apple-system, "Segoe UI", Roboto, Arial;
+      color: #eef3f8;
+      background: var(--bg);
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.6;
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(circle at 10% 20%, rgba(0, 243, 255, 0.05) 0%, transparent 20%),
+        radial-gradient(circle at 90% 80%, rgba(138, 43, 226, 0.05) 0%, transparent 20%);
+    }
+
+    /* ---------- Cyber Header ---------- */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 999;
+      background: linear-gradient(180deg, rgba(10, 14, 23, 0.95), rgba(10, 14, 23, 0.7));
+      backdrop-filter: blur(15px);
+      border-bottom: 1px solid rgba(0, 243, 255, 0.1);
+      box-shadow: 0 0 30px rgba(0, 243, 255, 0.1);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 15px 20px;
+    }
+
+    .brand {
+      display: flex;
+      gap: 12px;
+      align-items: center
+    }
+
+    .logo {
+      width: 50px;
+      height: 50px;
+      background: conic-gradient(from 0deg, var(--neon-cyan), var(--neon-purple), var(--neon-pink), var(--neon-cyan));
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      animation: rotate 10s linear infinite;
+    }
+
+    @keyframes rotate {
+      0% {
+        transform: rotate(0deg);
+      }
+
+      100% {
+        transform: rotate(360deg);
+      }
+    }
+
+    .logo-inner {
+      width: 40px;
+      height: 40px;
+      background: var(--bg);
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+    }
+
+    .brand h1 {
+      font-family: 'Orbitron';
+      font-size: 1.2rem;
+      margin: 0;
+      font-weight: 700;
+      background: linear-gradient(90deg, var(--neon-cyan), var(--neon-purple));
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    nav a {
+      color: var(--muted);
+      padding: 10px 15px;
+      border-radius: 8px;
+      font-weight: 600;
+      transition: var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+
+    nav a::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(0, 243, 255, 0.2), transparent);
+      transition: left 0.5s;
+    }
+
+    nav a:hover::before {
+      left: 100%;
+    }
+
+    nav a:hover {
+      color: var(--neon-cyan);
+    }
+
+    nav a.active {
+      color: #fff;
+      background: rgba(0, 243, 255, 0.03);
+      border: 1px solid rgba(0, 243, 255, 0.4);
+      border-bottom: 2px solid var(--neon-cyan);
+      clip-path: polygon(0 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%);
+      box-shadow: none;
+      backdrop-filter: none;
+    }
+
+    nav a.active::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 20%;
+      height: 60%;
+      width: 2px;
+      background: var(--neon-cyan);
+      box-shadow: 0 0 8px var(--neon-cyan);
+    }
+
+    /* Buttons */
+    .btn {
+      padding: 12px 24px;
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+      border: none;
+      background: transparent;
+      color: #fff;
+      transition: var(--transition);
+      position: relative;
+      overflow: hidden;
+      font-family: 'Exo 2';
+    }
+
+    .btn::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, var(--neon-cyan), var(--neon-purple));
+      opacity: 0;
+      transition: opacity 0.3s;
+      z-index: -1;
+    }
+
+    .btn:hover::before {
+      opacity: 1;
+    }
+
+    .btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 5px 20px rgba(0, 243, 255, 0.4);
+    }
+
+    /* ---------- HERO ---------- */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 0 6vw;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 20% 50%, rgba(0, 243, 255, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(138, 43, 226, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 40% 80%, rgba(255, 0, 255, 0.05) 0%, transparent 50%);
+      animation: pulse 8s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+
+      0%,
+      100% {
+        opacity: 0.5;
+      }
+
+      50% {
+        opacity: 0.8;
+      }
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 5;
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+
+    .hero-left {
+      position: relative;
+    }
+
+    .eyebrow {
+      color: var(--neon-cyan);
+      font-weight: 700;
+      letter-spacing: 3px;
+      margin-bottom: 20px;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+    }
+
+    .hero-title {
+      font-family: 'Orbitron';
+      font-size: clamp(2.5rem, 6vw, 5rem);
+      line-height: 1.1;
+      margin: 0 0 25px;
+      background: linear-gradient(90deg, var(--neon-cyan), var(--neon-purple), var(--neon-pink));
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 0 0 30px rgba(0, 243, 255, 0.3);
+    }
+
+    .hero-sub {
+      color: var(--muted);
+      margin-bottom: 35px;
+      max-width: 90%;
+      font-size: 1.1rem;
+      line-height: 1.7;
+    }
+
+    .hero-cta {
+      display: flex;
+      gap: 15px;
+      flex-wrap: wrap;
+      margin-top: 25px
+    }
+
+    /* Cyber Badges */
+    .badges {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 30px
+    }
+
+    .badge {
+      padding: 8px 16px;
+      border-radius: 20px;
+      background: rgba(0, 243, 255, 0.1);
+      color: var(--neon-cyan);
+      font-size: 0.85rem;
+      border: 1px solid rgba(0, 243, 255, 0.3);
+      transition: all 0.3s var(--ease);
+    }
+
+    .badge:hover {
+      background: rgba(0, 243, 255, 0.2);
+      transform: translateY(-3px);
+      box-shadow: 0 5px 15px rgba(0, 243, 255, 0.2);
+    }
+
+    /* Hero Visual - 3D Hologram Effect */
+    .hologram-container {
+      position: relative;
+      width: 100%;
+      height: 500px;
+      perspective: 1000px;
+    }
+
+    .hologram {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      animation: float-3d 8s ease-in-out infinite;
+    }
+
+    @keyframes float-3d {
+
+      0%,
+      100% {
+        transform: rotateY(0deg) translateY(0px);
+      }
+
+      25% {
+        transform: rotateY(5deg) translateY(-10px);
+      }
+
+      50% {
+        transform: rotateY(0deg) translateY(-5px);
+      }
+
+      75% {
+        transform: rotateY(-5deg) translateY(-10px);
+      }
+    }
+
+    .hologram-element {
+      position: absolute;
+      border-radius: 15px;
+      background: linear-gradient(135deg, rgba(0, 243, 255, 0.1), rgba(138, 43, 226, 0.1));
+      border: 1px solid rgba(0, 243, 255, 0.3);
+      box-shadow: 0 0 30px rgba(0, 243, 255, 0.2);
+      backdrop-filter: blur(10px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .hologram-element::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: linear-gradient(45deg, transparent, rgba(0, 243, 255, 0.1), transparent);
+      transform: rotate(45deg);
+      animation: shine 3s linear infinite;
+    }
+
+    @keyframes shine {
+      0% {
+        transform: rotate(45deg) translateX(-100%);
+      }
+
+      100% {
+        transform: rotate(45deg) translateX(100%);
+      }
+    }
+
+    .hologram-1 {
+      width: 60%;
+      height: 60%;
+      top: 10%;
+      left: 20%;
+      z-index: 3;
+    }
+
+    .hologram-2 {
+      width: 50%;
+      height: 50%;
+      top: 30%;
+      left: 5%;
+      z-index: 2;
+      transform: rotate(-5deg);
+    }
+
+    .hologram-3 {
+      width: 45%;
+      height: 45%;
+      top: 15%;
+      left: 50%;
+      z-index: 1;
+      transform: rotate(5deg);
+    }
+
+    /* ---------- Content Sections ---------- */
+    section {
+      position: relative;
+      padding: 100px 6vw;
+      border-top: 1px solid rgba(0, 243, 255, 0.1);
+    }
+
+    .section-title {
+      font-family: 'Orbitron';
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      margin: 0 0 15px;
+      background: linear-gradient(90deg, var(--neon-cyan), var(--neon-purple));
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .section-subtitle {
+      color: var(--muted);
+      font-size: 1.2rem;
+      margin: 0 0 50px;
+      max-width: 800px;
+    }
+
+    /* Tech Grid */
+    .tech-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 30px;
+      margin-top: 50px;
+    }
+
+    .tech-card {
+      background: linear-gradient(135deg, rgba(17, 24, 39, 0.8), rgba(10, 14, 23, 0.9));
+      border: 1px solid rgba(0, 243, 255, 0.2);
+      border-radius: 15px;
+      padding: 30px;
+      transition: all 0.4s var(--ease);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .tech-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, rgba(0, 243, 255, 0.1), rgba(138, 43, 226, 0.1));
+      opacity: 0;
+      transition: opacity 0.4s;
+    }
+
+    .tech-card:hover::before {
+      opacity: 1;
+    }
+
+    .tech-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 15px 40px rgba(0, 243, 255, 0.2);
+      border-color: var(--neon-cyan);
+    }
+
+    .tech-icon {
+      width: 60px;
+      height: 60px;
+      background: linear-gradient(135deg, var(--neon-cyan), var(--neon-purple));
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 20px;
+      font-size: 1.5rem;
+    }
+
+    .tech-card h3 {
+      font-family: 'Orbitron';
+      font-size: 1.4rem;
+      margin: 0 0 15px;
+      color: #fff;
+    }
+
+    .tech-card p {
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    /* Data Visualization */
+    .data-viz {
+      background: rgba(17, 24, 39, 0.6);
+      border-radius: 20px;
+      padding: 40px;
+      margin: 60px 0;
+      border: 1px solid rgba(0, 243, 255, 0.2);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .data-viz::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(45deg, transparent, rgba(0, 243, 255, 0.05), transparent);
+    }
+
+    .viz-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 30px;
+    }
+
+    .viz-item {
+      text-align: center;
+      padding: 20px;
+    }
+
+    .viz-value {
+      font-family: 'Orbitron';
+      font-size: 3rem;
+      font-weight: 700;
+      background: linear-gradient(90deg, var(--neon-cyan), var(--neon-purple));
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin: 10px 0;
+    }
+
+    .viz-label {
+      color: var(--muted);
+      font-size: 1rem;
+    }
+
+    /* Interactive Timeline */
+    .cyber-timeline {
+      position: relative;
+      max-width: 1000px;
+      margin: 80px auto;
+    }
+
+    .timeline-track {
+      position: relative;
+      height: 4px;
+      background: linear-gradient(90deg, var(--neon-cyan), var(--neon-purple));
+      margin: 60px 0;
+      border-radius: 2px;
+    }
+
+    .timeline-track::before {
+      content: '';
+      position: absolute;
+      top: -2px;
+      left: 0;
+      width: 100%;
+      height: 8px;
+      background: linear-gradient(90deg, transparent, rgba(0, 243, 255, 0.3), transparent);
+      border-radius: 4px;
+    }
+
+    .timeline-items {
+      display: flex;
+      justify-content: space-between;
+      position: relative;
+    }
+
+    .timeline-item {
+      position: relative;
+      text-align: center;
+      width: 200px;
+    }
+
+    .timeline-dot {
+      width: 20px;
+      height: 20px;
+      background: var(--neon-cyan);
+      border-radius: 50%;
+      margin: 0 auto 20px;
+      position: relative;
+      z-index: 2;
+      box-shadow: 0 0 20px var(--neon-cyan);
+      cursor: pointer;
+      transition: all 0.3s var(--ease);
+    }
+
+    .timeline-dot:hover {
+      transform: scale(1.5);
+      background: var(--neon-purple);
+      box-shadow: 0 0 30px var(--neon-purple);
+    }
+
+    .timeline-content {
+      background: rgba(17, 24, 39, 0.8);
+      border: 1px solid rgba(0, 243, 255, 0.3);
+      border-radius: 15px;
+      padding: 20px;
+      margin-top: 10px;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: all 0.4s var(--ease);
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 300px;
+      z-index: 10;
+    }
+
+    .timeline-dot:hover+.timeline-content {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .timeline-year {
+      font-family: 'Orbitron';
+      color: var(--neon-cyan);
+      font-size: 1.1rem;
+      margin-bottom: 10px;
+    }
+
+    /* Footer */
+    footer {
+      padding: 60px 0 30px;
+      border-top: 1px solid rgba(0, 243, 255, 0.2);
+      text-align: center;
+      background: rgba(10, 14, 23, 0.8);
+    }
+
+    footer a {
+      text-decoration: none
+    }
+
+    /* Media Queries */
+    @media (max-width:980px) {
+      .hero-content {
+        grid-template-columns: 1fr;
+        text-align: center;
+        gap: 40px;
+      }
+
+      .hero-sub {
+        max-width: 100%;
+      }
+
+      .hologram-container {
+        height: 400px;
+      }
+
+      .tech-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .timeline-items {
+        flex-direction: column;
+        align-items: center;
+        gap: 40px;
+      }
+
+      .timeline-track {
+        display: none;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .hero-title {
+        font-size: 2.2rem;
+      }
+
+      .hero-sub {
+        font-size: 1rem;
+      }
+
+      .hologram-container {
+        height: 300px;
+      }
+
+      .btn {
+        width: 100%;
+        text-align: center;
+      }
+    }
+
+    @media (max-width: 320px) {
+      .brand h1 {
+        font-size: 1rem;
+      }
+
+      .nav {
+        padding: 10px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="nav container">
+      <div class="brand">
+        <div class="logo">
+          <div class="logo-inner"></div>
+        </div>
+        <span class="h1-style"
+          style="font-family:'Orbitron'; font-size:1.2rem; margin:0; font-weight:700; background:linear-gradient(90deg, var(--neon-cyan), var(--neon-purple)); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent;">DIGITAL
+          GERMANY</span>
+      </div>
+      <nav>
+        <a href="index.html">Discover</a>
+        <a href="digital.html" class="active">Digital</a>
+        <a href="engineering.html">Engineering</a>
+        <a href="sustainable.html">Sustainable</a>
+        <a href="credits.html">Credits</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-content">
+      <div class="hero-left">
+        <div class="eyebrow">CYBER INNOVATION HUB</div>
+        <h1 class="hero-title">DIGITAL REVOLUTION 4.0</h1>
+        <div class="hero-sub">Germany is leading Europe's digital transformation with cutting-edge AI research, quantum
+          computing initiatives, and a thriving startup ecosystem. Experience the future of technology where innovation
+          meets precision engineering.</div>
+        <div class="hero-cta">
+          <button class="btn" onclick="document.getElementById('tech').scrollIntoView({behavior:'smooth'})">Explore
+            Tech</button>
+          <button class="btn" onclick="document.getElementById('innovation').scrollIntoView({behavior:'smooth'})">View
+            Innovation</button>
+        </div>
+        <div class="badges">
+          <div class="badge">AI Research</div>
+          <div class="badge">Quantum Computing</div>
+          <div class="badge">Cyber Security</div>
+          <div class="badge">IoT Solutions</div>
+        </div>
+      </div>
+      <div class="hologram-container">
+        <div class="hologram">
+          <div class="hologram-element hologram-1">
+            <img
+              src="https://www.ffb.fraunhofer.de/en/press/ffb-blog/Project_AutoBot_robot_arm/jcr:content/fixedContent/pressArticleParsys/imagerow/imageComponent3/image.img.png/1709285404210/roboter-5.png"
+              alt="Fraunhofer robotics lab human-robot collaboration" loading="lazy"
+              style="width: 100%; height: 100%; object-fit: cover; object-position: center; border-radius: 10px;">
+
+          </div>
+          <div class="hologram-element hologram-2">
+            <img src="https://img.freepik.com/premium-photo/fiber-optic-switchboard-with-wires_382352-16214.jpg"
+              alt="Fiber-optic switchboard Germany data network" loading="lazy"
+              style="width: 100%; height: 100%; object-fit: cover; object-position: center; border-radius: 10px;">
+
+          </div>
+          <div class="hologram-element hologram-3">
+            <img
+              src="https://img.freepik.com/premium-photo/futuristic-cybersecurity-command-center-with-live-threat-simulations-data-visualization_38013-18654.jpg"
+              alt="German cybersecurity command center live threat visualization" loading="lazy"
+              style="width: 100%; height: 100%; object-fit: cover; object-position: center; border-radius: 10px;">
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="tech">
+    <div class="container">
+      <h2 class="section-title">TECHNOLOGY DOMAINS</h2>
+      <p class="section-subtitle">Germany excels across multiple digital technology sectors, driving innovation and
+        economic growth.</p>
+
+      <div class="tech-grid">
+        <div class="tech-card">
+          <div class="tech-icon">🤖</div>
+          <h3>Artificial Intelligence</h3>
+          <p>German AI research centers are pioneering machine learning applications in healthcare, automotive, and
+            industrial automation with ethical frameworks.</p>
+        </div>
+        <div class="tech-card">
+          <div class="tech-icon">🔒</div>
+          <h3>Cyber Security</h3>
+          <p>World-leading security solutions protecting critical infrastructure, financial systems, and personal data
+            with German engineering precision.</p>
+        </div>
+        <div class="tech-card">
+          <div class="tech-icon">🌐</div>
+          <h3>Internet of Things</h3>
+          <p>Smart factories, connected cities, and industrial IoT solutions transforming manufacturing and urban
+            infrastructure.</p>
+        </div>
+        <div class="tech-card">
+          <div class="tech-icon">📊</div>
+          <h3>Big Data Analytics</h3>
+          <p>Advanced data processing and analytics driving insights in healthcare, logistics, and environmental
+            monitoring.</p>
+        </div>
+        <div class="tech-card">
+          <div class="tech-icon">⚡</div>
+          <h3>Quantum Computing</h3>
+          <p>Groundbreaking research in quantum technologies with major investments from both public and private
+            sectors.</p>
+        </div>
+        <div class="tech-card">
+          <div class="tech-icon">🔄</div>
+          <h3>Blockchain</h3>
+          <p>Secure digital transaction systems and smart contracts revolutionizing finance, supply chain, and digital
+            identity.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="data" style="background:rgba(10,14,23,0.9);">
+    <div class="container">
+      <h2 class="section-title">DIGITAL LANDSCAPE</h2>
+      <p class="section-subtitle">Germany's digital infrastructure and technological adoption in numbers.</p>
+
+      <div class="data-viz">
+        <div class="viz-grid">
+          <div class="viz-item">
+            <div class="viz-value">94%</div>
+            <div class="viz-label">Fiber Optic Coverage</div>
+          </div>
+          <div class="viz-item">
+            <div class="viz-value">87%</div>
+            <div class="viz-label">5G Network Reach</div>
+          </div>
+          <div class="viz-item">
+            <div class="viz-value">€20B+</div>
+            <div class="viz-label">Annual Tech Investment</div>
+          </div>
+          <div class="viz-item">
+            <div class="viz-value">15K+</div>
+            <div class="viz-label">Tech Startups</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="innovation">
+    <div class="container">
+      <h2 class="section-title">DIGITAL EVOLUTION</h2>
+      <p class="section-subtitle">Key milestones in Germany's journey to technological leadership.</p>
+
+      <div class="cyber-timeline">
+        <div class="timeline-track"></div>
+        <div class="timeline-items">
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+              <div class="timeline-year">1984</div>
+              <h4>First .de Domain</h4>
+              <p>Germany registers its first internet domain, marking the beginning of digital presence.</p>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+              <div class="timeline-year">1998</div>
+              <h4>Telecommunications Act</h4>
+              <p>Liberalization of telecom market sparks rapid digital infrastructure development.</p>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+              <div class="timeline-year">2010</div>
+              <h4>Digital Strategy</h4>
+              <p>Comprehensive national digital strategy with focus on broadband expansion.</p>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+              <div class="timeline-year">2018</div>
+              <h4>AI Initiative</h4>
+              <p>€3 billion investment in artificial intelligence research and development.</p>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+              <div class="timeline-year">2023</div>
+              <h4>Quantum Leap</h4>
+              <p>€2 billion quantum technologies initiative positioning Germany as global leader.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <p style="color:var(--muted); font-size:0.95rem; margin-bottom:20px;">Explore Germany's Digital Transformation</p>
+      <a href="index.html" class="btn" style="margin-right:15px; border:1px solid var(--neon-cyan);">← Discover
+        Germany</a>
+      <a href="engineering.html" class="btn"
+        style="background:linear-gradient(90deg, var(--neon-cyan), var(--neon-purple));">Engineering →</a>
+    </div>
+  </footer>
+
+  <script>
+    // Interactive timeline
+    document.querySelectorAll('.timeline-dot').forEach(dot => {
+      dot.addEventListener('click', function () {
+        const content = this.nextElementSibling;
+        document.querySelectorAll('.timeline-content').forEach(item => {
+          if (item !== content) item.style.opacity = '0';
+        });
+        content.style.opacity = content.style.opacity === '1' ? '0' : '1';
+      });
+    });
+
+    // Hologram interaction
+    const hologram = document.querySelector('.hologram');
+    document.addEventListener('mousemove', (e) => {
+      const x = (window.innerWidth - e.pageX) / 50;
+      const y = (window.innerHeight - e.pageY) / 50;
+      hologram.style.transform = `rotateY(${x}deg) rotateX(${y}deg)`;
+    });
+
+    // Data counter animation
+    const counters = document.querySelectorAll('.viz-value');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const target = +entry.target.getAttribute('data-target');
+          const count = entry.target;
+          let start = 0;
+          const duration = 2000;
+          const increment = target / (duration / 16);
+
+          const updateCount = () => {
+            start += increment;
+            if (start < target) {
+              count.textContent = Math.ceil(start) + (count.textContent.includes('%') ? '%' : '+');
+              requestAnimationFrame(updateCount);
+            } else {
+              count.textContent = target + (count.textContent.includes('%') ? '%' : '+');
+            }
+          };
+          updateCount();
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.5 });
+
+    counters.forEach(counter => {
+      const value = counter.textContent;
+      counter.setAttribute('data-target', value.replace(/%|\+/g, ''));
+      counter.textContent = '0' + (value.includes('%') ? '%' : '+');
+      observer.observe(counter);
+    });
+  </script>
+</body>
+
+</html>

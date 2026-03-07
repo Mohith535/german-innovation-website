@@ -669,7 +669,7 @@
 
     <section id="team">
         <div class="container">
-            <h2>Created By</h2>
+            <h2>Project Team</h2>
             <p class="section-subtitle">The dedicated developer behind the Sustainable Cities project</p>
 
             <div class="team-grid">
@@ -747,6 +747,9 @@
             </div>
             <div class="divider"></div>
 
+            <!-- Academic Mentor Section Header -->
+            <h2 class="academic-mentor-heading">Academic Mentor</h2>
+
             <!-- Mentor Section -->
             <div class="mentor-profile">
                 <div class="mentor-image-container">
@@ -817,42 +820,6 @@
         </div>
     </section>
 
-    <section class="thanks-section">
-        <div class="container">
-            <h2>Special Thanks</h2>
-            <p class="section-subtitle">To those who made this project possible</p>
-
-            <div class="thanks-grid">
-                <div class="thanks-card">
-                    <div class="thanks-icon">🌱</div>
-                    <h3 class="thanks-title">German Environmental Agency</h3>
-                    <p class="thanks-description">For providing valuable data and insights into Germany's sustainability
-                        initiatives.</p>
-                </div>
-
-                <div class="thanks-card">
-                    <div class="thanks-icon">🏙️</div>
-                    <h3 class="thanks-title">City Planning Departments</h3>
-                    <p class="thanks-description">Across Freiburg, Hamburg, Berlin and other cities for sharing their
-                        green urban projects.</p>
-                </div>
-
-                <div class="thanks-card">
-                    <div class="thanks-icon">📚</div>
-                    <h3 class="thanks-title">Research Institutions</h3>
-                    <p class="thanks-description">For their groundbreaking work in sustainable development and climate
-                        resilience.</p>
-                </div>
-
-                <div class="thanks-card">
-                    <div class="thanks-icon">👥</div>
-                    <h3 class="thanks-title">Our German Mentor</h3>
-                    <p class="thanks-description">Whose guidance, expertise and passion for sustainability inspired this
-                        entire project.</p>
-                </div>
-            </div>
-    </section>
-
     <footer>
         <div class="footer-content">
             <div style="margin-bottom: 30px;">
@@ -878,9 +845,9 @@
     </footer>
 
     <script>
-        // Simple animation for team cards on scroll
+        // Simple animation for team cards and mentor heading on scroll
         document.addEventListener('DOMContentLoaded', function () {
-            const teamCards = document.querySelectorAll('.team-card');
+            const revealedElements = document.querySelectorAll('.team-card, .academic-mentor-heading, .mentor-profile');
 
             const observer = new IntersectionObserver((entries) => {
                 entries.forEach(entry => {
@@ -891,11 +858,11 @@
                 });
             }, { threshold: 0.1 });
 
-            teamCards.forEach(card => {
-                card.style.opacity = '0';
-                card.style.transform = 'translateY(20px)';
-                card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
-                observer.observe(card);
+            revealedElements.forEach(el => {
+                el.style.opacity = '0';
+                el.style.transform = 'translateY(20px)';
+                el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+                observer.observe(el);
             });
 
             // Respect reduced motion preferences
